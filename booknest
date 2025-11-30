@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Page & Pen — Book Reviews</title>
+  <meta name="description" content="Page & Pen — short, honest book reviews by a teen reader." />
+
+  <style>
+    :root{
+      --bg:#f7f8fb;
+      --card:#ffffff;
+      --accent:#2b3a67;
+      --muted:#6b7280;
+      --radius:12px;
+      --maxw:1100px;
+      --gap:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, Arial, sans-serif;
+      background:linear-gradient(180deg,#f7f8fb, #eef2f7);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    header{
+      background:var(--accent);
+      color:white;
+      padding:26px 16px;
+      text-align:center;
+      box-shadow:0 6px 18px rgba(43,58,103,0.12);
+    }
+    header h1{ margin:0; font-size:28px; letter-spacing:0.4px; }
+    header p{ margin:6px 0 0; color:#dbe3ff; font-size:14px; }
+
+    .wrap{ max-width:var(--maxw); margin:28px auto; padding:0 16px; }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 340px;
+      gap:var(--gap);
+      align-items:start;
+    }
+
+    /* Main article card */
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow:0 6px 18px rgba(16,24,40,0.06);
+    }
+
+    .book-hero{
+      display:flex;
+      gap:18px;
+      align-items:flex-start;
+    }
+    .cover{
+      width:150px;
+      height:220px;
+      border-radius:8px;
+      overflow:hidden;
+      flex:0 0 150px;
+      box-shadow:0 6px 18px rgba(16,24,40,0.06);
+    }
+    .cover img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    .meta{
+      flex:1;
+    }
+    .meta h2{ margin:0 0 6px; font-size:22px; }
+    .meta .by{ color:var(--muted); font-size:14px; margin-bottom:10px; }
+    .meta .tags{ margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; }
+    .tag{ background:#eef2ff; color:var(--accent); padding:6px 10px; border-radius:999px; font-size:13px; }
+
+    .content{ margin-top:18px; color:#111827; font-size:15px; }
+
+    .highlight{
+      background:linear-gradient(90deg,#fffbe6,#fff1e0);
+      border-left:4px solid #ffb86b;
+      padding:12px;
+      border-radius:8px;
+      margin:18px 0;
+      color:#4b2e05;
+    }
+
+    /* sidebar */
+    aside h3{ margin:0 0 12px; font-size:18px; }
+    .aside-card{ background:var(--card); padding:16px; border-radius:12px; box-shadow:0 6px 18px rgba(16,24,40,0.06); }
+    .small-list{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:12px; }
+    .small-list li{ display:flex; gap:12px; align-items:center; }
+    .small-list img{ width:48px; height:64px; object-fit:cover; border-radius:6px; }
+
+    /* review form (non-functional, local only) */
+    form .row{ display:flex; gap:8px; margin-top:10px; }
+    input[type="text"], textarea{
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid #e6e9ef;
+      background:white;
+      resize:vertical;
+      font-size:14px;
+    }
+    button.cta{
+      background:var(--accent);
+      color:white;
+      padding:10px 14px;
+      border-radius:8px;
+      border:none;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    footer{
+      margin-top:28px;
+      text-align:center;
+      color:var(--muted);
+      padding:28px 12px;
+      font-size:14px;
+    }
+
+    /* responsive */
+    @media (max-width:900px){
+      .grid{ grid-template-columns: 1fr; }
+      .cover{ width:120px; height:180px; flex:0 0 120px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Page & Pen</h1>
+  <p>Short, honest book reviews by a teen reader</p>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+
+    <!-- MAIN COLUMN: single review -->
+    <div class="card" id="main">
+      <div class="book-hero">
+        <div class="cover">
+          <!-- replace with your own image if you like -->
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/33/Die_Verwandlung_First_Edition.jpg" alt="The Metamorphosis - cover">
+        </div>
+
+        <div class="meta">
+          <h2>The Metamorphosis</h2>
+          <div class="by">by <strong>Franz Kafka</strong> — short story / novella (1915)</div>
+          <div class="tags">
+            <div class="tag">Existential</div>
+            <div class="tag">Classic</div>
+            <div class="tag">Psychological</div>
+          </div>
+        </div>
+      </div>
+
+      <article class="content">
+        <h3 style="margin-top:16px">Review</h3>
+
+        <p><strong>The Metamorphosis</strong> is a small, sharp Novella that opens with one of the most famous first lines in literature: Gregor Samsa awakens to find himself transformed into a gigantic insect. From that surreal moment Kafka examines isolation, family duty, shame, and the fragile boundary between human identity and social role.</p>
+
+        <div class="highlight">
+          Kafka's power lies in making the absurd feel painfully ordinary — the horror is less the transformation itself than the day's chores, missed trains, and the family's slow, practical cruelty.
+        </div>
+
+        <p>The story works like a mirror held up to the reader: Gregor's physical change exposes the emotional and economic arrangements that defined his worth to his family. Once he can no longer work, he becomes a burden; affection cools, rooms are closed, and language shifts from caring to calculation. Kafka writes in clean, controlled prose, but the atmosphere is claustrophobic and relentlessly bleak.</p>
+
+        <p>Reading this as a teen, the novella felt like a lesson in how people can be judged by usefulness rather than humanity — a bleak but honest reflection on adulthood, expectation and loneliness. The ending is quietly devastating: there is no grand redemption, only an exhausted acceptance that leaves the reader unsettled.</p>
+
+        <p style="margin-top:10px"><strong>Verdict:</strong> A short book with a long echo. If you like stories that stay with you and grow stranger the more you think about them, read The Metamorphosis.</p>
+
+        <hr style="margin:18px 0;border:none;border-top:1px solid #eef2f7">
+
+        <h4>Notes & quick takeaways</h4>
+        <ul>
+          <li>Length: ~60–100 pages depending on edition — perfect for a single sitting.</li>
+          <li>Themes: alienation, identity, family duty, dehumanisation.</li>
+          <li>Who will like it: readers who like literary fiction and unsettling moods.</li>
+        </ul>
+
+      </article>
+    </div>
+
+    <!-- SIDEBAR: other reviews + add-review form -->
+    <aside>
+      <div class="aside-card" style="margin-bottom:var(--gap);">
+        <h3>More short reviews</h3>
+        <ul class="small-list">
+          <li>
+            <img src="https://m.media-amazon.com/images/I/81YOuOGFCJL._SL1500_.jpg" alt="Harry Potter">
+            <div>
+              <strong>Harry Potter (Sorcerer's Stone)</strong><br>
+              <small style="color:var(--muted)">Magic, adventure — warm & fun</small>
+            </div>
+          </li>
+
+          <li>
+            <img src="https://m.media-amazon.com/images/I/71Wahv2QVtL.jpg" alt="Wings of Fire">
+            <div>
+              <strong>Wings of Fire</strong><br>
+              <small style="color:var(--muted)">Autobiography — inspiring for students</small>
+            </div>
+          </li>
+
+          <li>
+            <img src="https://m.media-amazon.com/images/I/81tEgsxpNZS.jpg" alt="Atomic Habits">
+            <div>
+              <strong>Atomic Habits</strong><br>
+              <small style="color:var(--muted)">Practical habits & small wins</small>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="aside-card">
+        <h3>Add your quick review</h3>
+        <p style="color:var(--muted);font-size:14px;margin:6px 0 12px">(This form saves locally in your browser only — no sign-in needed)</p>
+
+        <form id="reviewForm">
+          <input type="text" id="bookTitle" placeholder="Book title (required)" required>
+          <div class="row">
+            <input type="text" id="bookAuthor" placeholder="Author (optional)">
+            <input type="text" id="shortTag" placeholder="One short tag (e.g. 'thriller')">
+          </div>
+          <textarea id="reviewText" rows="4" placeholder="Write a short review (2-5 sentences)" required></textarea>
+          <div style="margin-top:10px; display:flex; gap:10px; align-items:center;">
+            <button class="cta" type="submit">Save review</button>
+            <button type="button" onclick="clearSaved()" style="background:#e6e9ef;color:#111;padding:9px 12px;border-radius:8px;border:none;cursor:pointer">Clear saved</button>
+          </div>
+        </form>
+
+        <div id="savedMsg" style="margin-top:10px;color:var(--muted);font-size:13px"></div>
+      </div>
+    </aside>
+
+  </div>
+
+  <footer>
+    <div style="max-width:700px;margin:auto">
+      © <strong>Page & Pen</strong> — Reviews by a young reader · Made with HTML & CSS · Replace images & text as you like.
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // Small local review saver (no server). Saves to localStorage.
+  const form = document.getElementById('reviewForm');
+  const savedMsg = document.getElementById('savedMsg');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const title = document.getElementById('bookTitle').value.trim();
+    const author = document.getElementById('bookAuthor').value.trim();
+    const tag = document.getElementById('shortTag').value.trim();
+    const text = document.getElementById('reviewText').value.trim();
+    if(!title || !text){ savedMsg.textContent = 'Please enter title and review.'; return; }
+
+    const reviews = JSON.parse(localStorage.getItem('pageAndPenReviews') || '[]');
+    reviews.unshift({title,author,tag,text,date:new Date().toISOString()});
+    localStorage.setItem('pageAndPenReviews', JSON.stringify(reviews));
+
+    savedMsg.textContent = 'Review saved locally. It will stay on this browser.';
+    form.reset();
+
+    // optional: briefly show saved list in console
+    console.log('Saved reviews:', reviews);
+  });
+
+  function clearSaved(){
+    if(confirm('Delete all locally saved reviews?')){
+      localStorage.removeItem('pageAndPenReviews');
+      savedMsg.textContent = 'Local saved reviews cleared.';
+    }
+  }
+</script>
+
+</body>
+</html>
